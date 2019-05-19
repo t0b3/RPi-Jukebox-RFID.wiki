@@ -195,7 +195,7 @@ To make the Phoniebox easy to administer, it is important that you can add new s
 
 Open a terminal and install the required packages with this line:
 ~~~~
-sudo apt install samba samba-common smbclient
+sudo apt install samba samba-common
 ~~~~
 
 First, let's edit the *Samba* configuration file and define the workgroup the RPi should be part of.
