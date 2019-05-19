@@ -166,7 +166,7 @@ The following lines will install all the required packages:
 
 ~~~
 sudo apt-get update
-sudo apt-get install apt-transport-https samba samba-common-bin python-dev python-pip gcc raspberrypi-kernel-headers lighttpd php7.0-common php7.0-cgi php7.0 php7.0-fpm at mpd mpc mpg123 git ffmpeg python-mutagen
+sudo apt-get install samba samba-common-bin raspberrypi-kernel-headers lighttpd php-common php-cgi php php-fpm at mpd mpc mpg123 python-mutagen
 ~~~
 
 ### Using git to pull the code from github
@@ -178,15 +178,14 @@ cd /home/pi/
 git clone https://github.com/MiczFlor/RPi-Jukebox-RFID.git
 ~~~~
 
+Now you have the code repo of the Phoniebox in the directory `/home/pi/RPi-Jukebox-RFID`.
+
 ### Install python requirements
 
 ~~~~
 cd /home/pi/RPi-Jukebox-RFID/
 pip install -r requirements.txt
 ~~~~
-
-
-Now you have the code repo of the Phoniebox in the directory `/home/pi/RPi-Jukebox-RFID`.
 
 ## Configure your system
 
