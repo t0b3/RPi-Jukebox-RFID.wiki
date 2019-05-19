@@ -1,6 +1,6 @@
-# <a name="install"></a>Installing Phoniebox on RPi Stretch (rel 2019-04-08)
+# <a name="install"></a>Installing Phoniebox on RaspberryPi Stretch
 
-*Written for an tested on Raspbian GNU/Linux 9.4 (stretch) Kernel version: 4.14*
+*Written for an tested on Raspbian GNU/Linux (Stretch, rel 2019-04-08)*
 
 The installation is the first step to get your Phoniebox up and running. Once you have done this, proceed to the [configuration](CONFIGURE-stretch).
 
@@ -8,46 +8,48 @@ And Once you finished with the configuration, read the [manual](MANUAL) to add a
 
 This project has been tested on Raspberry Pi model 1, 2, 3 HiFiBerry and Zero.
 
-## <a name="oneLineInstall"></a>One line install command
+## <a name="hardware"></a>Hardware proposition
 
-For the impatient: there is the one line script. If you have your
+* Raspberry Pi Zero
+* some Sound Device i.e. USB Sound Card
+* USB RFID Reader
+* optional: some push buttons connected via GPIO
+* some power source i.e. power bank
 
-* Raspberry Pi up and running on stretch and 
+## <a name="raspbian"></a>Install Raspbian on your RaspberryPi
+
+Download and extract latest Raspbian image from the [official RaspberryPi download page](https://www.raspberrypi.org/downloads/raspbian/).
+
+Note: This documentation was tested with [2019-04-08-raspbian-stretch.zip](https://downloads.raspberrypi.org/raspbian/images/raspbian-2019-04-09/2019-04-08-raspbian-stretch.zip).
+
+After you downloaded the `zip` file, follow the instructions on the official [INSTALLING OPERATING SYSTEM IMAGES](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) page. I have used [etcher](https://etcher.io/) to make the SD card as described.
+
+For headless installation: In case you run the RaspberryPi without monitor and keyboard you, you might want to prepare for a [headless installation](#headless-install).
+
+Plug the SD into your RaspberryPi and boot it up.
+
+## <a name="express-install"></a>Express installation
+
+For the impatient: there is an express install script. If you have your
+
+* Raspian stretch booted and 
 * are connected to the Internet
 
-You need to decide if you want to install the *Phoniebox Classic* OR the version which supports Spotify: *Phoniebox +Spotify*. There are two different one liner scripts to pick from. Make your choice. Unsure? [More about the changes in the +Spotify edition here.](https://github.com/MiczFlor/RPi-Jukebox-RFID/blob/master/docs/SPOTIFY-INTEGRATION.md)
+You need to decide if you want to install the *Phoniebox Classic* OR the version which supports Spotify: *Phoniebox +Spotify*. Make your choice. Unsure? [More about the changes in the +Spotify edition here.](https://github.com/MiczFlor/RPi-Jukebox-RFID/blob/master/docs/SPOTIFY-INTEGRATION.md)
 
 Phoniebox Classic:
 ~~~
-cd; rm stretch-install-*; wget https://raw.githubusercontent.com/MiczFlor/RPi-Jukebox-RFID/master/scripts/installscripts/stretch-install-default.sh; chmod +x stretch-install-default.sh; ./stretch-install-default.sh
+curl https://raw.githubusercontent.com/MiczFlor/RPi-Jukebox-RFID/master/scripts/installscripts/stretch-install-default.sh | bash
 ~~~
 
 Phoniebox +Spotify Edition:
 ~~~
-cd; rm stretch-install-*; wget https://raw.githubusercontent.com/MiczFlor/RPi-Jukebox-RFID/master/scripts/installscripts/stretch-install-spotify.sh; chmod +x stretch-install-spotify.sh; ./stretch-install-spotify.sh
+curl https://raw.githubusercontent.com/MiczFlor/RPi-Jukebox-RFID/master/scripts/installscripts/stretch-install-spotify.sh | bash
 ~~~
 
-Having said this, you might learn a bit more about your Raspberry Pi to walk through the installation process step by step, like this:
+## <a name="manual-config"></a> Manual configuration (keyboard and network)
 
-The one line install command contains five separate commands linked up by replacing the *end of line* with `;`. The commands do the following:
-
-* `cd` - move to the home directory
-* `rm stretch-install-default-02*` - remove previously downloaded versions of the install script
-* `wget https://raw.githubusercont...` - download the actual install script from github
-* `chmod +x stretch-install-default-02.sh` - make the script executable
-* `./stretch-install-default-02.sh` - run the script
-
-## Install Raspbian on your RPi
-
-There are a number of operating systems to chose from on the [official RPi download page](https://www.raspberrypi.org/downloads/) on [www.raspberrypi.org](http://www.raspberrypi.org). We want to work with is the official distribution *Raspbian*. 
-
-Install and configure via SSH: if you need to install and configure the Phoniebox via SSH, you might want to jump to the [headless installation](#ssh-install) towards the end of this document.
-
-IMPORTANT: if you want to be sure that you have the same system running that this documentation was written for, you need to use the stretch distribution which you can download here: [2018-03-13-raspbian-stretch.zip](https://downloads.raspberrypi.org/raspbian/images/raspbian-2018-03-14/2018-03-13-raspbian-stretch.zip).
-
-After you downloaded the `zip` file, follow the instructions on the official [INSTALLING OPERATING SYSTEM IMAGES](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) page. I have used [etcher](https://etcher.io/) to make the SD card as described.
-
-Plug the SD into your Pi, connect keyboard, monitor and mouse. And fire it up.
+You may skip the manual configuration in case of a headless setup.
 
 ### Configure your keyboard
 
@@ -90,11 +92,11 @@ sudo iwconfig wlan0 power off
 ~~~
 And then check again with `iwconfig` that the line now says: `Power Management:off`.
 
-### Access over SSH
+### Configure access over SSH
 
 SSH will allow you to log into the RPi from any machine in the network. This is useful because once the Phoniebox is up and running, it won't have a keyboard, mouse or monitor attached to it. Via SSH you can still configure the system and make changes - if you must.
 
-Open a terminal to star the RPi configuration tool.
+Open a terminal to start the RPi configuration tool.
 
 ~~~~
 sudo raspi-config
@@ -105,7 +107,7 @@ You should also change your password at this stage in `raspi-config`. The defaul
 
 Find out more about how to [connect over SSH from Windows, Mac, Linux or Android on the official RPi page](https://www.raspberrypi.org/documentation/remote-access/ssh/).
 
-### Autologin after boot
+### Configure autologin after boot
 
 When you start the Phoniebox, it needs to fire up without stalling at the login screen. This can also be configured using the RPi config tool.
 
@@ -156,7 +158,9 @@ static domain_name_servers=192.168.178.1
 ~~~~
 Save the changes with `Ctrl & O` then `Enter` then `Ctrl & X`.
 
-## Install required packages and the Phoniebox code
+## <a name="manual-install"></a> Manual installation
+
+### Install required packages and the Phoniebox code
 
 The following lines will install all the required packages:
 
@@ -431,7 +435,7 @@ Continue with the configuration in the file [`CONFIGURE-stretch.md`](CONFIGURE-s
 
 # APPENDIX
 
-## <a name="ssh-install"></a>Installation and configuration via SSH / headless installation
+## <a name="headless-install"></a>Installation and configuration via SSH / headless installation
 
 Setting up the Phoniebox via a SSH connection saves the need for a monitor and a mouse. The following worked on Raspian stretch.
 
